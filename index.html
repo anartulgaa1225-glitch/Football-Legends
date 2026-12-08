@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Legends</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>⚽ FOOTBALL LEGENDS</h1>
+    <p>Choose Your Favorite Player</p>
+</header>
+
+<main>
+    <h2>SUPERSTARS & LEGENDS</h2>
+
+    <div class="players">
+
+        <div class="card" onclick="showPlayer('Messi')">
+            <img src="images/messi.jpg" alt="Messi">
+            <h3>Lionel Messi</h3><span>ARGENTINA 🇦🇷</span>
+        </div>
+
+        <div class="card" onclick="showPlayer('Ronaldo')">
+            <img src="images/ronaldo.jpg" alt="Ronaldo">
+            <h3>Cristiano Ronaldo</h3><span>PORTUGAL 🇵🇹</span>
+        </div>
+
+        <div class="card" onclick="showPlayer('Neymar')">
+            <img src="images/neymar.jpg" alt="Neymar">
+            <h3>Neymar Jr.</h3><span>BRAZIL 🇧🇷</span>
+        </div>
+
+        <div class="card" onclick="showPlayer('Mbappe')">
+            <img src="images/mbappe.jpg" alt="Mbappe">
+            <h3>Kylian Mbappé</h3><span>FRANCE 🇫🇷</span>
+        </div>
+
+        <div class="card" onclick="showPlayer('Haaland')">
+            <img src="images/haaland.jpg" alt="Haaland">
+            <h3>Erling Haaland</h3><span>NORWAY 🇳🇴</span>
+        </div>
+
+        <div class="card" onclick="showPlayer('Vini')">
+            <img src="images/vini.jpg" alt="Vinicius">
+            <h3>Vinícius Jr.</h3><span>BRAZIL 🇧🇷</span>
+        </div>
+
+        <div class="card" onclick="showPlayer('Pele')">
+            <img src="images/pele.jpg" alt="Pele">
+            <h3>Pelé</h3><span>BRAZIL 🇧🇷</span>
+        </div>
+
+        <div class="card" onclick="showPlayer('Maradona')">
+            <img src="images/maradona.jpg" alt="Maradona">
+            <h3>Diego Maradona</h3><span>ARGENTINA 🇦🇷</span>
+        </div>
+
+        <div class="card" onclick="showPlayer('Zidane')">
+            <img src="images/zidane.jpg" alt="Zidane">
+            <h3>Zinedine Zidane</h3><span>FRANCE 🇫🇷</span>
+        </div>
+
+        <div class="card" onclick="showPlayer('Olise')">
+            <img src="images/olise.jpg" alt="Olise">
+            <h3>Michael Olise</h3><span>FRANCE 🇫🇷</span>
+        </div>
+
+        <div class="card" onclick="showPlayer('Ronaldinho')">
+            <img src="images/ronaldinho.jpg" alt="Ronaldinho">
+            <h3>Ronaldinho</h3><span>BRAZIL 🇧🇷</span>
+        </div>
+
+        <div class="card" onclick="showPlayer('R9')">
+            <img src="images/r9.jpg" alt="R9">
+            <h3>Ronaldo Nazário</h3><span>BRAZIL 🇧🇷</span>
+        </div>
+
+        <div class="card" onclick="showPlayer('Carlos')">
+            <img src="images/carlos.jpg" alt="Roberto Carlos">
+            <h3>Roberto Carlos</h3><span>BRAZIL 🇧🇷</span>
+        </div>
+
+    </div>
+
+    <section id="playerInfo" class="player-info">
+        <h2>SELECT A PLAYER</h2>
+        <p>Click on a player card to see details.</p>
+    </section>
+</main>
+
+<script>
+const players = {
+
+    Messi: {
+        name: "Lionel Messi",
+        country: "Argentina 🇦🇷",
+        club: "Inter Miami",
+        position: "Forward",
+        number: 10,
+        rating: 93,
+        image: "images/messi.jpg"
+    },
+
+    Ronaldo: {
+        name: "Cristiano Ronaldo",
+        country: "Portugal 🇵🇹",
+        club: "Al Nassr",
+        position: "Forward",
+        number: 7,
+        rating: 92,
+        image: "images/ronaldo.jpg"
+    },
+
+    Neymar: {
+        name: "Neymar Jr.",
+        country: "Brazil 🇧🇷",
+        club: "Santos",
+        position: "Forward",
+        number: 10,
+        rating: 90,
+        image: "images/neymar.jpg"
+    },
+
+    Mbappe: {
+        name: "Kylian Mbappé",
+        country: "France 🇫🇷",
+        club: "Real Madrid",
+        position: "Forward",
+        number: 10,
+        rating: 91,
+        image: "images/mbappe.jpg"
+    },
+
+    Haaland: {
+        name: "Erling Haaland",
+        country: "Norway 🇳🇴",
+        club: "Manchester City",
+        position: "Striker",
+        number: 9,
+        rating: 91,
+        image: "images/haaland.jpg"
+    },
+
+    Vini: {
+        name: "Vinícius Jr.",
+        country: "Brazil 🇧🇷",
+        club: "Real Madrid",
+        position: "Left Winger",
+        number: 7,
+        rating: 90,
+        image: "images/vini.jpg"
+    },
+
+    Pele: {
+        name: "Pelé",
+        country: "Brazil 🇧🇷",
+        club: "Santos",
+        position: "Forward",
+        number: 10,
+        rating: 98,
+        image: "images/pele.jpg"
+    },
+
+    Maradona: {
+        name: "Diego Maradona",
+        country: "Argentina 🇦🇷",
+        club: "Napoli",
+        position: "Attacking Midfielder",
+        number: 10,
+        rating: 98,
+        image: "images/maradona.jpg"
+    },
+
+    Zidane: {
+        name: "Zinedine Zidane",
+        country: "France 🇫🇷",
+        club: "Real Madrid",
+        position: "Midfielder",
+        number: 5,
+        rating: 97,
+        image: "images/zidane.jpg"
+    },
+
+    Olise: {
+        name: "Michael Olise",
+        country: "France 🇫🇷",
+        club: "Bayern Munich",
+        position: "Right Winger",
+        number: 17,
+        rating: 89,
+        image: "images/olise.jpg"
+    },
+
+    Ronaldinho: {
+        name: "Ronaldinho",
+        country: "Brazil 🇧🇷",
+        club: "Barcelona",
+        position: "Attacking Midfielder",
+        number: 10,
+        rating: 97,
+        image: "images/ronaldinho.jpg"
+    },
+
+    R9: {
+        name: "Ronaldo Nazário",
+        country: "Brazil 🇧🇷",
+        club: "Real Madrid",
+        position: "Striker",
+        number: 9,
+        rating: 98,
+        image: "images/r9.jpg"
+    },
+
+    Carlos: {
+        name: "Roberto Carlos",
+        country: "Brazil 🇧🇷",
+        club: "Real Madrid",
+        position: "Left Back",
+        number: 3,
+        rating: 95,
+        image: "images/carlos.jpg"
+    }
+};
+
+function showPlayer(id) {
+    const p = players[id];
+
+    document.getElementById("playerInfo").innerHTML = `
+        <div class="details">
+            <img src="${p.image}" alt="${p.name}">
+            <div class="details-text">
+                <span class="rating">${p.rating} OVR</span>
+                <h1>${p.name}</h1>
+                <h3>${p.country}</h3>
+                <p>Club: ${p.club}</p>
+                <p>Position: ${p.position}</p>
+                <p>Number: ${p.number}</p>
+            </div>
+        </div>
+    `;
+
+    document.getElementById("playerInfo").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+</script>
+
+</body>
+</html>
+
+<!-- PLAYER STATISTICS -->
+<section class="stats">
+    <div class="stat-box">
+        <h3>800+</h3>
+        <p>Нийт гоол</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>350+</h3>
+        <p>Гоолын дамжуулалт</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>45</h3>
+        <p>Цомын амжилт</p>
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements">
+    <h2>🏆 Гаргасан амжилтууд</h2>
+
+    <ul>
+        <li>Ballon d'Or шагналын эзэн</li>
+        <li>World Cup аварга</li>
+        <li>Copa America аварга</li>
+        <li>Олон улсын шилдэг тоглогч</li>
+    </ul>
+</section>
+
+<!-- CAREER -->
+<section class="career">
+    <h2>⚽ Карьерын түүх</h2>
+
+    <p>2004 — Мэргэжлийн карьераа эхлүүлсэн.</p>
+    <p>2009 — Анхны Ballon d'Or шагналаа авсан.</p>
+    <p>2021 — Copa America тэмцээнд түрүүлсэн.</p>
+    <p>2022 — Дэлхийн аварга болсон.</p>
+    <p>2023 — Inter Miami багт нэгдсэн.</p>
+</section>
+
+
+<!-- PLAYER DETAILS -->
+
+<section class="player-info">
+
+    <h2>⚽ Football Legends</h2>
+    <p>Дэлхийн алдарт хөлбөмбөгчдийн амжилт, карьер</p>
+
+    <div class="details">
+        <img src="https://placehold.co/600x400/111d27/19d47b?text=Lionel+Messi"
+             alt="Lionel Messi">
+
+        <div class="details-text">
+            <h1>Lionel Messi</h1>
+            <h3>ARGENTINA | FORWARD</h3>
+
+            <p><b>Төрсөн:</b> 1987 оны 6 сарын 24</p>
+            <p><b>Баг:</b> Inter Miami</p>
+            <p><b>Байрлал:</b> Довтлогч</p>
+            <p><b>Дугаар:</b> 10</p>
+
+            <div class="rating">8 Ballon d'Or</div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <h3>8</h3>
+            <p>Ballon d'Or</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>1</h3>
+            <p>World Cup</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>2</h3>
+            <p>Copa America</p>
+        </div>
+    </div>
+
+    <div class="achievements">
+        <h2>🏆 Messi-ийн амжилтууд</h2>
+        <ul>
+            <li>8 удаагийн Ballon d'Or</li>
+            <li>2022 оны Дэлхийн аварга</li>
+            <li>2021 оны Copa America аварга</li>
+            <li>2024 оны Copa America аварга</li>
+            <li>Олон удаагийн La Liga аварга</li>
+        </ul>
+    </div>
+
+</section>
+
+
+<section class="player-info">
+
+    <div class="details">
+        <img src="https://placehold.co/600x400/111d27/19d47b?text=Cristiano+Ronaldo"
+             alt="Cristiano Ronaldo">
+
+        <div class="details-text">
+            <h1>Cristiano Ronaldo</h1>
+            <h3>PORTUGAL | FORWARD</h3>
+
+            <p><b>Төрсөн:</b> 1985 оны 2 сарын 5</p>
+            <p><b>Баг:</b> Al Nassr</p>
+            <p><b>Байрлал:</b> Довтлогч</p>
+            <p><b>Дугаар:</b> 7</p>
+
+            <div class="rating">5 Ballon d'Or</div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <h3>5</h3>
+            <p>Ballon d'Or</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>1</h3>
+            <p>EURO</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>5</h3>
+            <p>Champions League</p>
+        </div>
+    </div>
+
+    <div class="achievements">
+        <h2>🏆 Ronaldo-ийн амжилтууд</h2>
+        <ul>
+            <li>5 удаагийн Ballon d'Or</li>
+            <li>2016 оны EURO аварга</li>
+            <li>2019 оны Nations League аварга</li>
+            <li>5 удаагийн Champions League аварга</li>
+        </ul>
+    </div>
+
+</section>
+
+
+<section class="player-info">
+
+    <div class="details">
+        <img src="https://placehold.co/600x400/111d27/19d47b?text=Pele"
+             alt="Pele">
+
+        <div class="details-text">
+            <h1>Pelé</h1>
+            <h3>BRAZIL | FORWARD</h3>
+
+            <p><b>Төрсөн:</b> 1940 оны 10 сарын 23</p>
+            <p><b>Улс:</b> Бразил</p>
+            <p><b>Байрлал:</b> Довтлогч</p>
+            <p><b>Алдарт баг:</b> Santos</p>
+
+            <div class="rating">3 World Cups</div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <h3>3</h3>
+            <p>World Cup</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>1958</h3>
+            <p>Анхны ДАШТ</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>1970</h3>
+            <p>Гурав дахь ДАШТ</p>
+        </div>
+    </div>
+
+    <div class="achievements">
+        <h2>🏆 Pelé-ийн амжилтууд</h2>
+        <ul>
+            <li>1958 оны Дэлхийн аварга</li>
+            <li>1962 оны Дэлхийн аварга</li>
+            <li>1970 оны Дэлхийн аварга</li>
+            <li>FIFA Ballon d'Or Prix d'Honneur (2014)</li>
+        </ul>
+    </div>
+
+</section>
+
+<section class="player-info">
+
+    <h2>⚽ Football Legend</h2>
+    <p>Бразилын домогт хөлбөмбөгчин</p>
+
+    <div class="details">
+
+        <img src="https://placehold.co/600x400/111d27/19d47b?text=PELE"
+             alt="Pele">
+
+        <div class="details-text">
+
+          
+<section class="player-info">
+    <h2>⚽ Football Legend</h2>
+
+    <div class="details">
+        <img src="https://placehold.co/600x400/111d27/19d47b?text=KAKA"
+             alt="Kaka">
+
+        <div class="details-text">
+            <h1>Kaká</h1>
+            <h3>BRAZIL | ATTACKING MIDFIELDER</h3>
+
+            <p><b>Бүтэн нэр:</b> Ricardo Izecson dos Santos Leite</p>
+            <p><b>Төрсөн:</b> 1982 оны 4 сарын 22</p>
+            <p><b>Улс:</b> Бразил</p>
+            <p><b>Байрлал:</b> Довтлох чиглэлийн хагас хамгаалагч</p>
+            <p><b>Алдарт баг:</b> AC Milan, Real Madrid</p>
+
+            <div class="rating">1 Ballon d'Or</div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <h3>2007</h3>
+            <p>Ballon d'Or</p>
+        </div>
+        <div class="stat-box">
+            <h3>2002</h3>
+            <p>World Cup</p>
+        </div>
+        <div class="stat-box">
+            <h3>2007</h3>
+            <p>Champions League</p>
+        </div>
+    </div>
+
+    <div class="achievements">
+        <h2>🏆 Kaká-ийн амжилтууд</h2>
+        <ul>
+            <li>2007 оны Ballon d'Or</li>
+            <li>2002 оны Дэлхийн аварга</li>
+            <li>2007 оны UEFA Champions League аварга</li>
+            <li>2007 оны FIFA World Player of the Year</li>
+        </ul>
+    </div>
+</section>
+
+<section class="player-info">
+    <h2>⚽ Football Legend</h2>
+
+    <div class="details">
+        <img src="https://placehold.co/600x400/111d27/19d47b?text=RIVALDO"
+             alt="Rivaldo">
+
+        <div class="details-text">
+            <h1>Rivaldo</h1>
+            <h3>BRAZIL | ATTACKING MIDFIELDER</h3>
+
+            <p><b>Бүтэн нэр:</b> Rivaldo Vítor Borba Ferreira</p>
+            <p><b>Төрсөн:</b> 1972 оны 4 сарын 19</p>
+            <p><b>Улс:</b> Бразил</p>
+            <p><b>Байрлал:</b> Довтлох чиглэлийн хагас хамгаалагч</p>
+            <p><b>Алдарт баг:</b> Barcelona, AC Milan</p>
+
+            <div class="rating">1 Ballon d'Or</div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-box">
+            <h3>1999</h3>
+            <p>Ballon d'Or</p>
+        </div>
+        <div class="stat-box">
+            <h3>2002</h3>
+            <p>World Cup</p>
+        </div>
+        <div class="stat-box">
+            <h3>1999</h3>
+            <p>FIFA World Player</p>
+        </div>
+    </div>
+
+    <div class="achievements">
+        <h2>🏆 Rivaldo-ийн амжилтууд</h2>
+        <ul>
+            <li>1999 оны Ballon d'Or</li>
+            <li>1999 оны FIFA World Player of the Year</li>
+            <li>2002 оны Дэлхийн аварга</li>
+            <li>1999 оны Copa America аварга</li>
+            <li>FC Barcelona багтай La Liga аварга</li>
+        </ul>
+    </div>
+</section>
